@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://junaidjaved-bim.github.io/sitemap.xml
