@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261128">
-<script>document.documentElement.classList.add('has-js')</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261213">
+<script>document.documentElement.classList.add('has-js');addEventListener('pagereveal',function(e){try{var f=e.viewTransition&&window.navigation&&navigation.activation&&navigation.activation.from;if(!f)return;var n=new URL(f.url).pathname.split('/').pop().replace(/\.html$/,'');if(!n||n==='index')return;var im=document.querySelector('a.card[href*="'+n+'"] .card-media>img,a.next[href*="'+n+'"] .next-media>img');if(!im)return;var h=document.querySelector('.tb-media>img');if(h)h.style.viewTransitionName='none';im.style.viewTransitionName='vt-hero';var d=function(){im.style.viewTransitionName='';if(h)h.style.viewTransitionName=''};e.viewTransition.finished.then(d,d)}catch(x){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
