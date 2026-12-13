@@ -805,3 +805,131 @@ a.film-start { color: inherit; text-decoration: none; }
 /* Without JavaScript: a solid header, no dead menu button */
 html:not(.has-js) .site-header { transition: none; background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: var(--line); }
 html:not(.has-js) .nav-toggle { display: none; }
+
+/* ——— 13 Dec: MEP pages. System layer viewer, work filter, data table, scroll progress, page transitions ——— */
+
+/* System layer viewer. Revit exports turned light-on-dark; each system is its own picture, stacked with screen blending. */
+.sysview { margin: 0; }
+.sysview-stage { position: relative; overflow: hidden; border-radius: var(--radius); background: #090a0d; border: 1px solid var(--line); aspect-ratio: var(--ar, 16 / 9); isolation: isolate; }
+.sysview-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .45s var(--ease); }
+.sysview-stage .sv-layer { mix-blend-mode: screen; }
+.sysview-stage img.is-off { opacity: 0; }
+.sysview-stage[data-solo] .sv-layer:not(.is-solo):not(.is-off) { opacity: .1; }
+.sysview-stage[data-solo] .sv-base:not(.is-off) { opacity: .5; }
+.sv-open { position: absolute; right: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(11,12,14,.78); border: 1px solid rgba(255,255,255,.14); color: #f2f0eb; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: border-color .2s, background .2s; }
+.sv-open:hover { border-color: #f2f0eb; background: rgba(11,12,14,.92); }
+.sv-open svg { width: 13px; height: 13px; }
+.sysview-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sv-key { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 0 14px 0 12px; border: 1px solid #4a4e57; border-radius: 999px; background: transparent; color: var(--ink); font: 500 13.5px/1 var(--text); cursor: pointer; transition: border-color .2s, color .2s; }
+.sv-key i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #fff) 24%, transparent); flex: none; transition: background .2s, box-shadow .2s; }
+.sv-key small { font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.sv-key:hover { border-color: var(--ink); }
+.sv-key[aria-pressed="false"] { color: var(--muted); border-color: var(--line); }
+.sv-key[aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.sysview figcaption { margin-top: 14px; color: var(--muted); }
+html:not(.has-js) .sysview-keys { display: none; }
+.sys-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
+.sys-grid .section-head { grid-template-columns: 1fr; margin-bottom: 28px; }
+.sys-grid .sys-facts { margin: 0 0 30px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.sys-grid .sys-facts li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--night-muted); }
+.sys-grid .sys-facts b { color: var(--ink); font: 600 15px/1.4 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sys-wide { margin-top: clamp(8px, 1vw, 16px); }
+@media (max-width: 900px) { .sys-grid { grid-template-columns: 1fr; gap: 0; } .sys-grid .sys-copy { display: contents; } .sys-grid .section-head { order: -1; } .sys-grid .sysview { margin-bottom: 28px; } .sv-key small { display: none; } }
+
+/* Work filter: chips above the grid; while a filter is on, both tiers flow as one even grid. */
+.work-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: calc(-1 * clamp(12px, 2.4vw, 32px)) 0 clamp(28px, 3.4vw, 48px); }
+.work-filter .chip span { margin-left: 8px; font: 500 11px/1 var(--mono); opacity: .62; }
+html:not(.has-js) .work-filter { display: none; }
+#work.is-filtered .work-sub { display: none; }
+#work.is-filtered .work-all { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4.6vw, 72px) clamp(20px, 2.6vw, 36px); }
+#work.is-filtered .work-grid { display: contents; }
+#work.is-filtered .card, #work.is-filtered .card.is-wide { grid-column: span 4; }
+#work.is-filtered .card.is-wide .card-media { aspect-ratio: 4 / 3; }
+#work.is-filtered .h-card { font-size: 1.25rem; }
+.card[hidden] { display: none; }
+.work-grid + .work-grid { margin-top: clamp(36px, 4.6vw, 72px); }
+#work.is-filtered .work-grid + .work-grid { margin-top: 0; }
+.card-media.is-xray { background: #090a0d; }
+.card-media.is-xray img { object-fit: cover; }
+@media (max-width: 1100px) { #work.is-filtered .card, #work.is-filtered .card.is-wide { grid-column: span 6; } }
+@media (max-width: 900px) { #work.is-filtered .card, #work.is-filtered .card.is-wide { grid-column: 1 / -1; } }
+
+/* Case heroes that are model pictures on black: show the whole picture, never crop a system away. */
+.tb-media.is-xray { background: #090a0d; }
+.tb-media.is-xray > img { object-fit: contain; }
+@media (min-width: 901px) { .tb-media.is-xray { height: min(72svh, 50vw); } .tb-media.is-xray > img { padding-top: 72px; } }
+
+/* Schedule tables */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.datatable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.datatable caption { caption-side: bottom; padding: 14px 18px; text-align: left; color: var(--muted); font-size: 13.5px; }
+.datatable th, .datatable td { padding: 13px 18px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.datatable th:first-child, .datatable td:first-child { text-align: left; }
+/* Column headings may wrap to a second line, so the table always fits its frame on laptop-width screens. */
+.datatable thead th { font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); white-space: normal; vertical-align: bottom; }
+.datatable tbody th { font-weight: 500; color: var(--ink); }
+.datatable tbody td { color: var(--ink-2); }
+.datatable tbody tr:hover > * { background: rgba(130, 116, 244, .08); }
+.datatable tfoot > tr > * { font-weight: 600; color: var(--ink); background: var(--paper-2); }
+.datatable .bar { position: relative; }
+.datatable .bar::before { content: ""; position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; background: linear-gradient(90deg, transparent calc(100% - var(--v, 0) * 100%), var(--accent) 0); opacity: .8; }
+@media (max-width: 1100px) { .datatable th, .datatable td { padding-inline: 12px; } .datatable .bar::before { left: 12px; right: 12px; } }
+.table-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 80px); padding-block: clamp(44px, 5vw, 72px); border-top: 1px solid var(--line); }
+.table-head h2 { font: 600 clamp(1.5rem, 2.4vw, 2.1rem)/1.12 var(--sans); letter-spacing: -.025em; margin: 10px 0 0; }
+.table-head p.muted { margin: 16px 0 0; max-width: 40ch; }
+/* Below 1200px the table takes the full width under its heading, so its column headings stay on one line. */
+@media (max-width: 1200px) { .table-head { grid-template-columns: 1fr; } }
+
+/* Inline link inside case copy */
+.story-body a, .ticks a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.story-body a:hover, .ticks a:hover { color: var(--ink); }
+
+/* Reading progress, under the header edge */
+.scroll-progress { position: fixed; left: 0; top: 0; z-index: 60; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent-btn), var(--accent-strong)); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+@media print { .scroll-progress { display: none; } }
+
+/* Page-to-page transitions: a short cross-fade, and the picture you clicked grows into the case hero. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-group(vt-hero) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(vt-hero), ::view-transition-new(vt-hero) { height: 100%; object-fit: cover; overflow: clip; }
+.tb-media > img { view-transition-name: vt-hero; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(.vt-card) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .tb-media > img, .site-header { view-transition-name: none; }
+  .sysview-stage img { transition: none; }
+}
+/* Current section in the header (desktop): a short violet rule under the link */
+@media (min-width: 901px) {
+  .nav a:not(.btn) { position: relative; }
+  .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; border-radius: 2px; background: var(--accent-strong); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); }
+  .nav a[aria-current]:not(.btn)::after { transform: scaleX(1); }
+}
+/* Model-picture heroes on phones: the frame hugs the picture, no empty bands */
+@media (max-width: 900px) { .tb-media.is-xray { aspect-ratio: auto; height: auto; padding: 46px 0 10px; } .tb-media.is-xray > img { height: auto; } }
+
+/* Schedule table on phones: all five columns fit, no sideways scrolling */
+@media (max-width: 640px) {
+  .datatable { min-width: 0; font-size: 13.5px; }
+  .datatable th, .datatable td { padding: 11px 4px; vertical-align: bottom; }
+  .datatable th:first-child, .datatable td:first-child { padding-left: 12px; white-space: normal; }
+  .datatable th:last-child, .datatable td:last-child { padding-right: 12px; }
+  .datatable thead th { font-size: 10px; letter-spacing: .04em; }
+  .datatable .th-x { display: none; }
+  .datatable .bar::before { left: 4px; right: 12px; }
+}
+.datatable .th-s { display: none; }
+@media (max-width: 720px) { .datatable .th-x { display: none; } .datatable .th-s { display: inline; } }
+
+.tb-cells dd a, .case-intro .lede a { color: var(--accent-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tb-cells dd a:hover, .case-intro .lede a:hover { color: var(--ink); }
+
+/* Touch screens: filter chips, layer keys and small buttons reach a comfortable finger size */
+@media (pointer: coarse) {
+  .chip { height: 44px; }
+  .sv-key { min-height: 44px; }
+  .sv-open { min-height: 40px; padding-inline: 14px; }
+  .copy-btn { height: 40px; }
+}

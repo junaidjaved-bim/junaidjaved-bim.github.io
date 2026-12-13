@@ -352,3 +352,127 @@
     });
   } catch (e) {}
 })();
+// ——— 13 Dec: system layer viewer, work filter, reading progress, current section, count-up, page-transition names ———
+(function () {
+  var doc = document, root = doc.documentElement;
+  function all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // System layer viewer: each key switches one picture; pointing at a key with a mouse spotlights that system.
+  try {
+    all('[data-sysview]').forEach(function (view) {
+      var stage = view.querySelector('.sysview-stage'); if (!stage) return;
+      function clearSolo() { stage.removeAttribute('data-solo'); all('.is-solo', stage).forEach(function (x) { x.classList.remove('is-solo'); }); }
+      all('.sv-key', view).forEach(function (k) {
+        var name = k.getAttribute('data-layer'), el = stage.querySelector('img[data-layer="' + name + '"]'); if (!el) return;
+        k.addEventListener('click', function () {
+          var on = k.getAttribute('aria-pressed') !== 'true';
+          k.setAttribute('aria-pressed', on ? 'true' : 'false');
+          el.classList.toggle('is-off', !on);
+          clearSolo();
+        });
+        if (el.classList.contains('sv-base')) return;
+        k.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse' || k.getAttribute('aria-pressed') !== 'true') return;
+          clearSolo(); el.classList.add('is-solo'); stage.setAttribute('data-solo', name);
+        });
+        k.addEventListener('pointerleave', clearSolo);
+      });
+    });
+  } catch (e) {}
+
+  // Work filter: chips show one discipline; cards move to their new places where the browser can animate it.
+  try {
+    var work = doc.getElementById('work'), bar = work && work.querySelector('.work-filter');
+    if (bar) {
+      var chips = all('.chip', bar), cards = all('.card[data-tags]', work), status = work.querySelector('[data-filter-status]');
+      var apply = function (tag) {
+        var shown = 0;
+        work.classList.toggle('is-filtered', tag !== 'all');
+        cards.forEach(function (c) {
+          var show = tag === 'all' || (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') > -1;
+          c.hidden = !show; if (show) { shown++; c.classList.add('is-in'); }
+        });
+        chips.forEach(function (ch) { ch.setAttribute('aria-pressed', ch.getAttribute('data-filter') === tag ? 'true' : 'false'); });
+        if (status) status.textContent = shown + ' case studies shown';
+      };
+      chips.forEach(function (ch) {
+        ch.addEventListener('click', function () {
+          var tag = ch.getAttribute('data-filter');
+          if (reduce || !doc.startViewTransition) { apply(tag); return; }
+          cards.forEach(function (c, i) { c.style.viewTransitionName = 'card-' + i; c.style.setProperty('view-transition-class', 'vt-card'); });
+          var done = function () { cards.forEach(function (c) { c.style.viewTransitionName = ''; c.style.removeProperty('view-transition-class'); }); };
+          try { var vt = doc.startViewTransition(function () { apply(tag); }); vt.finished.then(done, done); } catch (x) { done(); apply(tag); }
+        });
+      });
+    }
+  } catch (e) {}
+
+  // Reading progress: a thin rule along the top edge.
+  try {
+    var prog = doc.createElement('div'); prog.className = 'scroll-progress'; prog.setAttribute('aria-hidden', 'true'); doc.body.appendChild(prog);
+    var queued = false;
+    var setProg = function () { queued = false; var h = root.scrollHeight - window.innerHeight; prog.style.setProperty('--p', h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)).toFixed(4) : '0'); };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(setProg); } }, { passive: true });
+    window.addEventListener('resize', setProg); setProg();
+  } catch (e) {}
+
+  // Current section in the header (home page links that point at a section on this page).
+  try {
+    var spy = all('.nav a[href^="#"]').filter(function (a) { return !a.classList.contains('btn'); })
+      .map(function (a) { return { a: a, el: doc.getElementById(a.getAttribute('href').slice(1)) }; }).filter(function (m) { return m.el; });
+    if (spy.length && 'IntersectionObserver' in window) {
+      var inBand = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { inBand[en.target.id] = en.isIntersecting; });
+        spy.forEach(function (m) { if (inBand[m.el.id]) m.a.setAttribute('aria-current', 'true'); else m.a.removeAttribute('aria-current'); });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      spy.forEach(function (m) { io.observe(m.el); });
+    }
+  } catch (e) {}
+
+  // Key figures count up once when they come into view (plain numbers of 10 or more only; the final text is restored exactly).
+  try {
+    if (!reduce && 'IntersectionObserver' in window) {
+      var nums = all('.figures strong, .hero-proof .num').map(function (el) {
+        var node = el.firstChild; if (!node || node.nodeType !== 3) return null;
+        var m = /^\s*([\d,]+)(\.\d+)?([+%]?)\s*$/.exec(node.nodeValue); if (!m) return null;
+        var val = parseFloat((m[1] + (m[2] || '')).replace(/,/g, '')); if (!(val >= 10)) return null;
+        return { el: el, node: node, text: node.nodeValue, val: val, dec: m[2] ? m[2].length - 1 : 0, comma: m[1].indexOf(',') > -1, suf: m[3] };
+      }).filter(Boolean);
+      var fmt = function (n, o) { var s = n.toFixed(o.dec); if (o.comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s + o.suf; };
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return; io2.unobserve(en.target);
+          var o = nums.filter(function (x) { return x.el === en.target; })[0]; if (!o) return;
+          var t0 = null, over = false;
+          var step = function (t) {
+            if (over) return;
+            if (t0 === null) t0 = t;
+            var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+            o.node.nodeValue = k < 1 ? fmt(o.val * e, o) : o.text;
+            if (k < 1) requestAnimationFrame(step); else over = true;
+          };
+          requestAnimationFrame(step);
+          // Whatever happens to the animation (a background tab, a print, a capture), the real figure is back within 1.5 s.
+          setTimeout(function () { over = true; o.node.nodeValue = o.text; }, 1500);
+        });
+      }, { threshold: 0.6 });
+      nums.forEach(function (o) { io2.observe(o.el); });
+      window.addEventListener('beforeprint', function () { nums.forEach(function (o) { o.node.nodeValue = o.text; }); });
+    }
+  } catch (e) {}
+
+  // Page transitions: the picture that was clicked carries the hero's transition name, so it grows into the case hero.
+  try {
+    var clearNames = function () { all('[data-vt]').forEach(function (x) { x.style.viewTransitionName = ''; x.removeAttribute('data-vt'); }); };
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.card, a.next'); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var im = a.querySelector('.card-media > img:not(.card-alt), .next-media > img'); if (!im) return;
+      clearNames();
+      var hero = doc.querySelector('.tb-media > img'); if (hero) { hero.style.viewTransitionName = 'none'; hero.setAttribute('data-vt', '1'); }
+      im.style.viewTransitionName = 'vt-hero'; im.setAttribute('data-vt', '1');
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) clearNames(); });
+  } catch (e) {}
+})();
