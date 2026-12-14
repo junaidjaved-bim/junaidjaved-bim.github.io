@@ -168,7 +168,7 @@
     var show = function (i) {
       index = (i + group.length) % group.length;
       var t = group[index], th = t.querySelector('img');
-      v.W = +(th && th.getAttribute('width')) || 1600; v.H = +(th && th.getAttribute('height')) || 1000; v.full = abs(t.getAttribute('href'));
+      v.W = +t.getAttribute('data-w') || +(th && th.getAttribute('width')) || 1600; v.H = +t.getAttribute('data-h') || +(th && th.getAttribute('height')) || 1000; v.full = abs(t.getAttribute('href'));
       var first = (small.matches && mid(th)) || v.full;
       img.style.width = v.W + 'px'; img.style.height = v.H + 'px';
       img.classList.toggle('is-photo', t.hasAttribute('data-photo'));
