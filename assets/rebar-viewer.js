@@ -255,8 +255,9 @@
       if (used) { e.preventDefault(); stopIntro(); request(); }
     });
     if ('ResizeObserver' in window) new ResizeObserver(request).observe(canvas); else window.addEventListener('resize', request);
-    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('is-live'); host.classList.add('is-fallback'); var n = host.querySelector('.model3d-note'); if (n) n.hidden = false; });
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('is-live'); host.classList.add('is-fallback'); canvas.removeAttribute('tabindex'); var n = host.querySelector('.model3d-note'); if (n) n.hidden = false; });
     host.classList.add('is-live');
+    canvas.tabIndex = 0;   // a focus stop only once the model is live (the markup has none, so there is none without JS)
     home.dist = dist = radius * 2.85 * Math.max(1, 0.68 / (1 - uiFrac()), 1.05 * canvas.clientHeight / Math.max(1, canvas.clientWidth));   // fit portrait stages too
     request();
   }
