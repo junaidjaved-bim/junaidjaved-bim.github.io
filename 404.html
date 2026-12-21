@@ -8,31 +8,91 @@
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261213">
+<link rel="stylesheet" href="/assets/site.css?v=20261214">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/work/*"},"eagerness":"moderate"}]}</script>
 <script>document.documentElement.classList.add('has-js');addEventListener('pagereveal',function(e){try{var f=e.viewTransition&&window.navigation&&navigation.activation&&navigation.activation.from;if(!f)return;var n=new URL(f.url).pathname.split('/').pop().replace(/\.html$/,'');if(!n||n==='index')return;var im=document.querySelector('a.card[href*="'+n+'"] .card-media>img,a.next[href*="'+n+'"] .next-media>img');if(!im)return;var h=document.querySelector('.tb-media>img');if(h)h.style.viewTransitionName='none';im.style.viewTransitionName='vt-hero';var d=function(){im.style.viewTransitionName='';if(h)h.style.viewTransitionName=''};e.viewTransition.finished.then(d,d)}catch(x){}})</script>
 </head>
-<body>
+<body class="page-404">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header is-solid">
   <div class="wrap">
     <a class="brand" href="/index.html" aria-label="Junaid Javed home"><img class="brand-logo" src="/assets/logo-mark.png" alt="" width="107" height="144"><span class="brand-mark">Junaid Javed</span><span class="brand-sub">Structural BIM Engineer</span></a>
-    <a class="btn btn-accent header-cta" href="/index.html#contact">Get a quote</a>
+    <a class="btn btn-accent header-cta" href="#contact">Get a quote</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/index.html#work">Work</a>
+      <a href="/index.html#services">Services</a>
+      <a href="/index.html#process">Process</a>
+      <a href="/index.html#about">About</a>
+      <a class="btn btn-accent" href="#contact">Get a quote</a>
+    </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="section" style="min-height: 100svh; display: grid; align-items: center;">
+  <section class="p404-head">
     <div class="wrap">
       <p class="label eyebrow">404</p>
-      <h1 class="h-display" style="margin-top: 22px; max-width: 16ch;">This page is not on the drawing list.</h1>
-      <p class="lede" style="margin-top: 26px;">The link may be old or mistyped. The work and contact details are one click away.</p>
+      <h1 class="h-display">This page is not on the drawing list.</h1>
+      <p class="lede">The link may be old or mistyped. Every case study is in the register below, and the contact details are at the foot of the page.</p>
       <div class="hero-cta">
         <a class="btn btn-accent" href="/index.html#work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="/index.html#contact">Get a quote</a>
+        <a class="btn btn-ghost" href="#contact">Get a quote</a>
       </div>
     </div>
   </section>
+
+  <nav class="p404-reg" aria-labelledby="reg-title">
+    <div class="wrap">
+      <h2 class="label" id="reg-title">Drawing register · 15 case studies</h2>
+      <ol>
+        <li><a href="/work/masjid-al-ikhlas.html"><span class="reg-no">01</span><span class="reg-t">Masjid al-Ikhlas</span><span class="reg-m label">Trelawny, Jamaica · 2026 · Mosque: architecture, structure, visuals</span></a></li>
+        <li><a href="/work/commercial-plaza.html"><span class="reg-no">02</span><span class="reg-t">Ten-storey commercial plaza</span><span class="reg-m label">Multan, Pakistan · 2022–2024 · Concrete frame</span></a></li>
+        <li><a href="/work/rural-hotel-grandola.html"><span class="reg-no">03</span><span class="reg-t">Rural hotel, thirteen buildings</span><span class="reg-m label">Grândola, Portugal · 2025–26 · Analysis and detailing</span></a></li>
+        <li><a href="/work/steel-logistics-warehouse.html"><span class="reg-no">04</span><span class="reg-t">Steel logistics warehouse with offices</span><span class="reg-m label">Private client · 2024 · Steel frame, HVAC, plumbing</span></a></li>
+        <li><a href="/work/road-underpass.html"><span class="reg-no">05</span><span class="reg-t">Road underpass UC7</span><span class="reg-m label">UAE · 2024 · Reinforced concrete box</span></a></li>
+        <li><a href="/work/florida-coastal-house.html"><span class="reg-no">06</span><span class="reg-t">Waterfront house, Florida</span><span class="reg-m label">St. Petersburg, Florida · 2025 · House in a coastal flood zone</span></a></li>
+        <li><a href="/work/the-shin.html"><span class="reg-no">07</span><span class="reg-t">The Shin</span><span class="reg-m label">Jamaica · 2025–26 · Two-storey house</span></a></li>
+        <li><a href="/work/forresters-beach-duplex.html"><span class="reg-no">08</span><span class="reg-t">Forresters Beach duplex</span><span class="reg-m label">New South Wales, Australia · 2025 · Dual occupancy</span></a></li>
+        <li><a href="/work/jamaica-houses.html"><span class="reg-no">09</span><span class="reg-t">The Sheba and Teara houses</span><span class="reg-m label">Jamaica · 2026 · Family houses</span></a></li>
+        <li><a href="/work/steel-workshop-nsw.html"><span class="reg-no">10</span><span class="reg-t">Steel workshop, New South Wales</span><span class="reg-m label">New South Wales, Australia · 2025 · Braced steel frame</span></a></li>
+        <li><a href="/work/mixed-use-concept.html"><span class="reg-no">11</span><span class="reg-t">Mixed-use additions, Brisbane</span><span class="reg-m label">Brisbane, Australia · 2025–26 · Concept design</span></a></li>
+        <li><a href="/work/family-house-pakistan.html"><span class="reg-no">12</span><span class="reg-t">Three-storey family house, Pakistan</span><span class="reg-m label">Pakistan · 2024 · Family house</span></a></li>
+        <li><a href="/work/house-hvac-model.html"><span class="reg-no">13</span><span class="reg-t">Family house, HVAC model</span><span class="reg-m label">Same house as 12 · Revit · HVAC</span></a></li>
+        <li><a href="/work/rural-hotel-electrical.html"><span class="reg-no">14</span><span class="reg-t">Rural hotel, electrical models</span><span class="reg-m label">Grândola, Portugal · 2026 · Electrical BIM</span></a></li>
+        <li><a href="/work/warehouse-mep-models.html"><span class="reg-no">15</span><span class="reg-t">Steel warehouse, MEP models</span><span class="reg-m label">Same building as 04 · 2024 · HVAC, electrical, plumbing</span></a></li>
+      </ol>
+    </div>
+  </nav>
 </main>
+
+<footer class="dark contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-sheet">
+      <div class="contact-lead">
+        <p class="label eyebrow">Start a project</p>
+        <h2 class="h-section" id="contact-title">Have a package that needs modelling, checking or drawing?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-accent" href="mailto:junaidj.associates@gmail.com?subject=Project%20enquiry&amp;body=Project%20and%20location%3A%20%0D%0AWhat%20you%20need%20(model%2C%20rebar%20detailing%2C%20BBS%2C%20drawings%2C%20quantities)%3A%20%0D%0AUnits%20and%20code%3A%20%0D%0ATemplate%2C%20title%20block%2C%20Revit%20version%3A%20%0D%0ADeadline%3A%20%0D%0ALink%20to%20drawings%2C%20model%20or%20redlines%3A%20">Email drawings for a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Hire on Upwork</a>
+        </div>
+      </div>
+      <dl class="tb-cells contact-tb">
+        <div class="tb-wide"><dt>Engineer</dt><dd>Junaid Javed · JJ Associates, Design &amp; Engineering</dd></div>
+        <div class="tb-wide tb-email"><dt>Email</dt><dd><a href="mailto:junaidj.associates@gmail.com">junaidj.associates@gmail.com</a> <button class="copy-btn" type="button" data-copy="junaidj.associates@gmail.com">Copy</button><span class="sr-only" aria-live="polite" data-copy-status></span></dd></div>
+        <div><dt>Licence</dt><dd>Civil Engineer, Pakistan Engineering Council</dd></div>
+        <div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Top Rated Plus profile</a></dd></div>
+        <div class="tb-wide"><dt>Time zone</dt><dd>Bahawalpur, Pakistan (UTC+5). Calls arranged around your working day.</dd></div>
+      </dl>
+      <div class="footer">
+        <span>© 2026 Junaid Javed · JJ Associates, Design &amp; Engineering</span>
+        <span>Images come from my own models, renders and drawings. Images marked AI are concept visuals made with AI tools from my models. Client names and addresses are withheld.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=20261214"></script>
 </body>
 </html>
