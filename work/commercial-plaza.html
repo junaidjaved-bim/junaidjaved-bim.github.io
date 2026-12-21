@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ten-storey commercial plaza, Multan — case study — Junaid Javed</title>
-<meta name="description" content="A 43 m reinforced concrete commercial building modelled in Revit with 18,931 rebar elements (about 139,000 bars) and analysed dynamically in ETABS with modal and sine time-history cases.">
+<title>Rebar model and ETABS analysis: ten-storey plaza, Multan — Junaid Javed</title>
+<meta name="description" content="Revit model with 18,931 rebar elements (about 139,000 bars) and dynamic ETABS analysis, for a 43 m reinforced concrete commercial building in Multan.">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Junaid Javed">
-<meta property="og:title" content="Ten-storey commercial plaza, Multan — case study — Junaid Javed">
-<meta property="og:description" content="A 43 m reinforced concrete commercial building modelled in Revit with 18,931 rebar elements (about 139,000 bars) and analysed dynamically in ETABS with modal and sine time-history cases.">
+<meta property="og:title" content="Rebar model and ETABS analysis: ten-storey plaza, Multan — Junaid Javed">
+<meta property="og:description" content="Revit model with 18,931 rebar elements (about 139,000 bars) and dynamic ETABS analysis, for a 43 m reinforced concrete commercial building in Multan.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junaidjaved-bim.github.io/work/commercial-plaza.html">
 <meta property="og:url" content="https://junaidjaved-bim.github.io/work/commercial-plaza.html">
-<meta property="og:image" content="https://junaidjaved-bim.github.io/img/plaza/hero-1600.jpg">
-<link rel="stylesheet" href="../assets/site.css?v=20261213">
+<meta property="og:image" content="https://junaidjaved-bim.github.io/img/og/commercial-plaza.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Junaid Javed, Structural BIM Engineer: case study 02, ten-storey commercial plaza, with its north elevation">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../assets/site.css?v=20261214">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/work/*"},"eagerness":"moderate"}]}</script>
 <script>document.documentElement.classList.add('has-js');addEventListener('pagereveal',function(e){try{var f=e.viewTransition&&window.navigation&&navigation.activation&&navigation.activation.from;if(!f)return;var n=new URL(f.url).pathname.split('/').pop().replace(/\.html$/,'');if(!n||n==='index')return;var im=document.querySelector('a.card[href*="'+n+'"] .card-media>img,a.next[href*="'+n+'"] .next-media>img');if(!im)return;var h=document.querySelector('.tb-media>img');if(h)h.style.viewTransitionName='none';im.style.viewTransitionName='vt-hero';var d=function(){im.style.viewTransitionName='';if(h)h.style.viewTransitionName=''};e.viewTransition.finished.then(d,d)}catch(x){}})</script>
 </head>
 <body>
@@ -40,12 +45,13 @@
 <main id="main">
 
 <section class="case-hero tb" aria-labelledby="title">
-  <div class="tb-media"><img src="../img/plaza/hero.jpg" alt="Rendered view of the ten-storey commercial plaza with arched shopfronts, glazed floors and autumn trees" fetchpriority="high" width="2600" height="1532" srcset="../img/plaza/hero-800.jpg 800w, ../img/plaza/hero-1600.jpg 1600w, ../img/plaza/hero.jpg 2600w" sizes="(max-width: 900px) 150vw, 100vw" style="--focus: 50% 72%"></div>
+  <div class="tb-media lq-plaza"><img src="../img/plaza/hero.jpg" alt="Rendered view of the ten-storey commercial plaza with arched shopfronts, glazed floors and autumn trees" fetchpriority="high" width="2600" height="1532" srcset="../img/plaza/hero-800.jpg 800w, ../img/plaza/hero-1200.jpg 1200w, ../img/plaza/hero-1600.jpg 1600w, ../img/plaza/hero.jpg 2600w" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) calc(70vw + 62px), (max-width: 640px) and (min-resolution: 1.5dppx) calc(106vw + 93px), (max-width: 640px) calc(127vw + 112px), (max-width: 900px) calc(127vw + 129px), 100vw" style="--focus: 50% 72%"><span class="media-tag">Rendered view</span></div>
   <div class="wrap tb-band">
     <div class="tb-title">
-      <p class="label crumbs"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>02</span></p>
+      <p class="label crumbs"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span class="card-num">02</span></p>
       <h1 class="h-display" id="title">Ten-storey commercial plaza</h1>
-      <p class="case-sub">A 43 m concrete-framed commercial building, modelled with its structure and 18,931 rebar elements (about 139,000 bars) in one Revit model, and analysed dynamically in ETABS.</p>
+      <p class="case-sub">A 43&nbsp;m concrete-framed commercial building, modelled with its structure and 18,931 rebar elements (about 139,000 bars) in one Revit model, and analysed dynamically in ETABS.</p>
+      <nav class="case-jump" aria-label="On this page"><a href="#challenge-title">Challenge</a><a href="#views-title">Drawings <small>3</small></a></nav>
     </div>
     <dl class="tb-cells"><div><dt>Location</dt><dd>Multan, Pakistan</dd></div><div><dt>Year</dt><dd>2022–2024</dd></div><div><dt>Role</dt><dd>Architecture, frame, analysis, reinforcement model</dd></div><div><dt>Rebar</dt><dd>18,931 elements, about 139,000 bars</dd></div><div><dt>Software</dt><dd>Revit · ETABS</dd></div><div><dt>Status</dt><dd>Design proposal, with work under way on site</dd></div></dl>
   </div>
@@ -58,11 +64,25 @@
       <p class="lede">I developed the architecture and the concrete frame in the same Revit model, analysed an ETABS model of the frame, and modelled the reinforcement of the footings, columns, beams and slabs as rebar sets and area reinforcement. I issued the plans, sections and elevations from that one model, so the drawings stay consistent with it.</p>
     </div>
     <dl class="spec" data-reveal>
-      <div><dt>Building</dt><dd>Basement plus commercial floors, about 31 × 40 m, 43 m to the top slab</dd></div>
-      <div><dt>Structure</dt><dd>Reinforced concrete frame with 305 mm suspended slabs</dd></div>
+      <div><dt>Building</dt><dd>Basement plus commercial floors, about 31 × 40&nbsp;m, 43&nbsp;m to the top slab</dd></div>
+      <div><dt>Structure</dt><dd>Reinforced concrete frame with 305&nbsp;mm suspended slabs</dd></div>
       <div><dt>My role</dt><dd>Architectural and structural modelling, frame analysis, reinforcement model, drawings</dd></div>
       <div><dt>Status</dt><dd>Design proposal, with work under way on site</dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="section-tight case-brief" id="challenge" aria-labelledby="challenge-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="label eyebrow">Challenge and solution</p>
+      <h2 class="h-section" id="challenge-title">A 43&nbsp;m concrete frame with 18,931 rebar elements in one Revit model</h2>
+    </div>
+    <div class="cb-grid" data-reveal>
+      <div class="cb-cell cb-challenge"><h3 class="label cb-label"><span class="cb-no">01</span> · The challenge</h3><p>A basement and commercial floors rising 43&nbsp;m behind a street-level arcade of pointed arches: 42 columns, 845 beams and 11 suspended slabs, with the architecture, frame and reinforcement to be held in one Revit model.</p></div>
+      <div class="cb-cell cb-approach"><h3 class="label cb-label"><span class="cb-no">02</span> · What I did</h3><ul class="cb-list"><li>Developed the architecture and the concrete frame in one Revit model, so the openings and arches sit against the actual structure.</li><li>Ran the frame in ETABS with modal and sine time-history cases, and tabulated the storey masses.</li><li>Scheduled 18,931 rebar elements (about 139,000 bars), then cut plans for thirteen levels, two sections and four elevations from the same model.</li></ul></div>
+      <div class="cb-cell cb-why"><h3 class="label cb-label"><span class="cb-no">03</span> · Why it matters to you</h3><p>Rebar quantities taken from estimates can drift from what is built. Here they come from the modelled bars, the drawings are cut from the same model, and work is under way on site.</p></div>
+    </div>
   </div>
 </section>
 
@@ -72,8 +92,8 @@
       <div><strong>43<small>m</small></strong><span>Height to the top slab</span></div>
       <div><strong>18,931</strong><span>Rebar elements modelled in Revit (about 139,000 bars)</span></div>
       <div><strong>845</strong><span>Beams and framing members</span></div>
-      <div><strong>42</strong><span>Columns, all 610 × 760 mm, and 24 foundations</span></div>
-      <div><strong>11</strong><span>Suspended slabs, 305 mm reinforced concrete</span></div>
+      <div><strong>42</strong><span>Columns, all 610 × 760&nbsp;mm, and 24 foundations</span></div>
+      <div><strong>11</strong><span>Suspended slabs, 305&nbsp;mm reinforced concrete</span></div>
     </div>
   </div>
 </section>
@@ -81,7 +101,9 @@
 <section class="section-tight">
   <div class="wrap">
     <div class="story" data-reveal>
-      <div><p class="label eyebrow">How it was engineered</p><h2>One model for the architecture, the frame and the reinforcement.</h2></div>
+      <div><p class="label eyebrow">How it was engineered</p><h2>One model for the architecture, the frame and the reinforcement.</h2>
+        <figure class="story-fig"><a class="story-shot" href="../img/plaza/analysis.jpg" data-zoom data-group="analysis" data-caption="ETABS: storey mass table, response-spectrum curves from a sine time-history case, 3D frame"><img src="../img/plaza/analysis.jpg" alt="ETABS results with storey mass table, response-spectrum curves and 3D frame model" loading="lazy" width="2000" height="833" srcset="../img/plaza/analysis-800.jpg 800w, ../img/plaza/analysis-1600.jpg 1600w, ../img/plaza/analysis.jpg 2000w" sizes="(max-width: 900px) 100vw, 30vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">ETABS</span><span class="sheet-title">Dynamic analysis</span><span class="sheet-note">Storey mass table, response-spectrum curves from a sine time-history case, and the 3D frame model.</span></figcaption></figure>
+      </div>
       <div class="story-body">
         <ul class="ticks">
           <li><b>The frame is modelled, not just drawn.</b> 42 columns, 845 beams and 11 suspended slabs sit in the same model as the facades, so the openings and arches are modelled against the actual structure.</li>
@@ -97,47 +119,59 @@
 <section class="section dark" aria-labelledby="views-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <p class="label eyebrow">Model views</p>
-      <h2 class="h-section" id="views-title">Elevation, section, plan and analysis.</h2>
-      <p>Plans, sections and elevations cut from the same Revit model, and the ETABS results.</p>
+      <p class="label eyebrow">Drawings from the model</p>
+      <h2 class="h-section" id="views-title">Elevation, plan and section.</h2>
+      <p>Cut from the one Revit model that holds the architecture, the frame and the reinforcement.</p>
     </div>
     <div class="plates">
-      <figure class="plate" data-reveal><a class="plate-mat" href="../img/plaza/north.jpg" data-zoom data-sheet="S.6" data-group="plaza" data-caption="North elevation"><img src="../img/plaza/north.jpg" alt="North elevation with the arcade, brick-clad end bays and glazed floors" loading="lazy" width="2400" height="2064" srcset="../img/plaza/north-800.jpg 800w, ../img/plaza/north-1600.jpg 1600w, ../img/plaza/north.jpg 2400w" sizes="(max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">S.6</span><span class="sheet-title">North elevation</span><span class="sheet-note">Grids and floor levels, from the PCC base slab (−5.17 m) to the 10th floor (+43.29 m).</span></figcaption></figure>
-      <figure class="plate" data-reveal><a class="plate-mat" href="../img/plaza/plan.jpg" data-zoom data-group="plaza" data-caption="Structural plan, ground floor (+3.66 m)"><img src="../img/plaza/plan.jpg" alt="Ground floor structural plan with grid, beams, columns and slab reinforcement" loading="lazy" width="2000" height="1634" srcset="../img/plaza/plan-800.jpg 800w, ../img/plaza/plan-1600.jpg 1600w, ../img/plaza/plan.jpg 2000w" sizes="(max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">Structural plan, Ground Floor level (+3.66 m)</span><span class="sheet-note">Grid, columns, beams and slab reinforcement as modelled.</span></figcaption></figure>
-      <figure class="plate is-portrait" data-reveal><a class="plate-mat" href="../img/plaza/section.jpg" data-zoom data-sheet="S.8" data-group="plaza" data-caption="Section 2"><img src="../img/plaza/section.jpg" alt="Building section through all floors" loading="lazy" width="1654" height="2400" srcset="../img/plaza/section-800.jpg 800w, ../img/plaza/section.jpg 1654w" sizes="(max-width: 900px) 100vw, 34vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">S.8</span><span class="sheet-title">Building section</span><span class="sheet-note">Basement with ramp, ground floor and upper floors, with rebar tags.</span></figcaption></figure>
-      <figure class="plate is-beside-portrait" data-reveal><a class="plate-mat" href="../img/plaza/analysis.jpg" data-zoom data-group="plaza" data-caption="ETABS: storey mass table, response-spectrum curves from a sine time-history case, 3D frame"><img src="../img/plaza/analysis.jpg" alt="ETABS results with storey mass table, response-spectrum curves and 3D frame model" loading="lazy" width="2000" height="833" srcset="../img/plaza/analysis-800.jpg 800w, ../img/plaza/analysis-1600.jpg 1600w, ../img/plaza/analysis.jpg 2000w" sizes="(max-width: 900px) 100vw, 67vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">ETABS</span><span class="sheet-title">Dynamic analysis</span><span class="sheet-note">Storey mass table, response-spectrum curves from a sine time-history case, and the 3D frame model.</span></figcaption></figure>
+      <figure class="plate is-third" id="plate-S.6" data-reveal><a class="plate-mat" href="../img/plaza/north.jpg" data-zoom data-sheet="S.6" data-group="plaza" data-caption="North elevation"><img src="../img/plaza/north.jpg" alt="North elevation with the arcade, brick-clad end bays and glazed floors" loading="lazy" width="2400" height="2064" srcset="../img/plaza/north-800.jpg 800w, ../img/plaza/north-1600.jpg 1600w, ../img/plaza/north.jpg 2400w" sizes="(max-width: 900px) 100vw, 33vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">S.6</span><span class="sheet-title">North elevation</span><span class="sheet-note">Grids and floor levels, from the PCC base slab (−5.17&nbsp;m) to the 10th floor (+43.29&nbsp;m).</span></figcaption></figure>
+      <figure class="plate is-third" data-reveal><a class="plate-mat" href="../img/plaza/plan.jpg" data-zoom data-group="plaza" data-caption="Structural plan, ground floor (+3.66 m)"><img src="../img/plaza/plan.jpg" alt="Ground floor structural plan with grid, beams, columns and slab reinforcement" loading="lazy" width="2000" height="1634" srcset="../img/plaza/plan-800.jpg 800w, ../img/plaza/plan-1600.jpg 1600w, ../img/plaza/plan.jpg 2000w" sizes="(max-width: 900px) 100vw, 33vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">PLAN</span><span class="sheet-title">Structural plan, ground floor (+3.66&nbsp;m)</span><span class="sheet-note">Grid, columns, beams and slab reinforcement as modelled.</span></figcaption></figure>
+      <figure class="plate is-third" id="plate-S.8" data-reveal><a class="plate-mat" href="../img/plaza/section.jpg" data-zoom data-sheet="S.8" data-group="plaza" data-caption="Section 2"><img src="../img/plaza/section.jpg" alt="Building section through all floors" loading="lazy" width="1654" height="2400" srcset="../img/plaza/section-800.jpg 800w, ../img/plaza/section-1200.jpg 1200w, ../img/plaza/section.jpg 1654w" sizes="(max-width: 900px) 166px, 19.3vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">S.8</span><span class="sheet-title">Building section</span><span class="sheet-note">Basement with ramp, ground floor and upper floors, with rebar tags.</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section aria-label="Next project">
+<nav class="case-nav" aria-label="More case studies">
   <div class="wrap">
     <a class="next" href="rural-hotel-grandola.html" data-reveal>
-      <div><p class="label eyebrow">Next · 03</p><p class="h-section">Rural hotel, thirteen buildings</p><p class="muted" style="margin:14px 0 0">1,500+ reinforcement drawings produced from thirteen Robot models, to Eurocode 2.</p><span class="btn btn-ink">Open case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <div class="next-media"><img src="../img/hotel/villa-h09.jpg" alt="House 09 at the rural hotel: a raised pool, loungers and a covered terrace, rendered in Twinmotion" loading="lazy" width="794" height="510"></div>
+      <div><p class="label eyebrow">Next <span class="card-num">03</span></p><p class="h-section">Rural hotel, thirteen buildings</p><p class="muted" style="margin:14px 0 0">1,500+ reinforcement drawings produced from thirteen Robot models, to Eurocode&nbsp;2.</p><span class="btn btn-ink">Open case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="next-media"><img src="../img/hotel/card.jpg" alt="House 06 at the rural hotel: white walls, a slatted pergola and full-height glazing among shrubs, rendered in Twinmotion" loading="lazy" width="1193" height="977" srcset="../img/hotel/card-800.jpg 800w, ../img/hotel/card.jpg 1193w" sizes="(max-width: 900px) 100vw, 50vw"></div>
     </a>
+    <div class="case-nav-row">
+      <a class="case-prev" href="masjid-al-ikhlas.html"><span class="label">Previous <span class="card-num">01</span></span><span class="case-nav-t">Masjid al-Ikhlas</span></a>
+      <a class="case-all" href="../index.html#work"><span class="label">All case studies</span><span class="case-nav-t">Back to the work list</span></a>
+    </div>
   </div>
-</section>
+</nav>
 
 </main>
 
-<footer class="dark contact" id="contact">
+<footer class="dark contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="label eyebrow">Start a project</p>
-    <h2 class="h-section">Need a structure modelled, checked and drawn?</h2>
-    <div class="contact-actions">
-      <a class="btn btn-accent" href="mailto:junaidj.associates@gmail.com?subject=Project%20enquiry&amp;body=Project%20and%20location%3A%20%0D%0AWhat%20you%20need%20(model%2C%20rebar%20detailing%2C%20BBS%2C%20drawings%2C%20quantities)%3A%20%0D%0AUnits%20and%20code%3A%20%0D%0ATemplate%2C%20title%20block%2C%20Revit%20version%3A%20%0D%0ADeadline%3A%20%0D%0ALink%20to%20drawings%2C%20model%20or%20redlines%3A%20">Email drawings for a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Hire on Upwork</a>
+    <div class="contact-sheet">
+      <div class="contact-lead">
+        <p class="label eyebrow">Start a project</p>
+        <h2 class="h-section" id="contact-title">Need a structure modelled, checked and drawn?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-accent" href="mailto:junaidj.associates@gmail.com?subject=Project%20enquiry&amp;body=Project%20and%20location%3A%20%0D%0AWhat%20you%20need%20(model%2C%20rebar%20detailing%2C%20BBS%2C%20drawings%2C%20quantities)%3A%20%0D%0AUnits%20and%20code%3A%20%0D%0ATemplate%2C%20title%20block%2C%20Revit%20version%3A%20%0D%0ADeadline%3A%20%0D%0ALink%20to%20drawings%2C%20model%20or%20redlines%3A%20">Email drawings for a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Hire on Upwork</a>
+        </div>
+      </div>
+      <dl class="tb-cells contact-tb">
+        <div class="tb-wide"><dt>Engineer</dt><dd>Junaid Javed · JJ Associates, Design &amp; Engineering</dd></div>
+        <div class="tb-wide tb-email"><dt>Email</dt><dd><a href="mailto:junaidj.associates@gmail.com">junaidj.associates@gmail.com</a> <button class="copy-btn" type="button" data-copy="junaidj.associates@gmail.com">Copy</button><span class="sr-only" aria-live="polite" data-copy-status></span></dd></div>
+        <div><dt>Licence</dt><dd>Civil Engineer, Pakistan Engineering Council</dd></div>
+        <div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Top Rated Plus profile</a></dd></div>
+        <div class="tb-wide"><dt>Time zone</dt><dd>Bahawalpur, Pakistan (UTC+5). Calls arranged around your working day.</dd></div>
+      </dl>
+      <div class="footer">
+        <span>© 2026 Junaid Javed · JJ Associates, Design &amp; Engineering</span>
+        <span>Client names and addresses are withheld.</span>
+      </div>
     </div>
-    <div class="contact-grid">
-      <div><p class="label">Email</p><p><a href="mailto:junaidj.associates@gmail.com">junaidj.associates@gmail.com</a> <button class="copy-btn" type="button" data-copy="junaidj.associates@gmail.com">Copy</button><span class="sr-only" aria-live="polite" data-copy-status></span></p></div>
-      <div><p class="label">Upwork</p><p><a href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Top Rated Plus profile</a></p></div>
-      <div><p class="label">Time zone</p><p>Bahawalpur, Pakistan (UTC+5). Calls arranged around your working day.</p></div>
-    </div>
-    <div class="footer"><span>© 2026 Junaid Javed · JJ Associates, Design &amp; Engineering</span><span>Client names and addresses are withheld.</span></div>
   </div>
 </footer>
 
-<script src="../assets/site.js?v=20261213"></script>
+<script src="../assets/site.js?v=20261214"></script>
 </body>
 </html>

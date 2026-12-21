@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family house, HVAC model — case study — Junaid Javed</title>
+<title>HVAC modelling in Revit: three-storey family house — Junaid Javed</title>
 <meta name="description" content="A Revit model of the HVAC for a three-storey family house: 49 spaces zoned and load-calculated, 755 m of supply, return and exhaust ductwork, 141 air terminals and roof plant.">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Junaid Javed">
-<meta property="og:title" content="Family house, HVAC model — case study — Junaid Javed">
+<meta property="og:title" content="HVAC modelling in Revit: three-storey family house — Junaid Javed">
 <meta property="og:description" content="A Revit model of the HVAC for a three-storey family house: 49 spaces zoned and load-calculated, 755 m of supply, return and exhaust ductwork, 141 air terminals and roof plant.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junaidjaved-bim.github.io/work/house-hvac-model.html">
 <meta property="og:url" content="https://junaidjaved-bim.github.io/work/house-hvac-model.html">
-<meta property="og:image" content="https://junaidjaved-bim.github.io/img/house-hvac/og.jpg">
-<link rel="stylesheet" href="../assets/site.css?v=20261213">
+<meta property="og:image" content="https://junaidjaved-bim.github.io/img/og/house-hvac-model.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Junaid Javed, Structural BIM Engineer: case study 13, family house HVAC model, with its ductwork in colour on three floors">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../assets/site.css?v=20261214">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/work/*"},"eagerness":"moderate"}]}</script>
 <script>document.documentElement.classList.add('has-js');addEventListener('pagereveal',function(e){try{var f=e.viewTransition&&window.navigation&&navigation.activation&&navigation.activation.from;if(!f)return;var n=new URL(f.url).pathname.split('/').pop().replace(/\.html$/,'');if(!n||n==='index')return;var im=document.querySelector('a.card[href*="'+n+'"] .card-media>img,a.next[href*="'+n+'"] .next-media>img');if(!im)return;var h=document.querySelector('.tb-media>img');if(h)h.style.viewTransitionName='none';im.style.viewTransitionName='vt-hero';var d=function(){im.style.viewTransitionName='';if(h)h.style.viewTransitionName=''};e.viewTransition.finished.then(d,d)}catch(x){}})</script>
 </head>
 <body>
@@ -43,24 +48,25 @@
   <div class="tb-media is-xray"><img src="../img/house-hvac/xray.jpg" alt="The house drawn as faint outlines on black with its ductwork in colour: blue supply ducts, pink return ducts and green exhaust ducts on three floors, and orange plant on the roof" fetchpriority="high" width="2400" height="1181" srcset="../img/house-hvac/xray-800.jpg 800w, ../img/house-hvac/xray-1600.jpg 1600w, ../img/house-hvac/xray.jpg 2400w" sizes="100vw"><span class="media-tag">Revit model · systems view</span></div>
   <div class="wrap tb-band">
     <div class="tb-title">
-      <p class="label crumbs"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>13</span></p>
+      <p class="label crumbs"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span class="card-num">13</span></p>
       <h1 class="h-display" id="title">Family house, HVAC model</h1>
       <p class="case-sub">The HVAC of the three-storey family house in case study 12, modelled in Revit: 49 spaces zoned and load-calculated, then served by supply and return ductwork from plant on the roof, with separate exhaust ducts.</p>
+      <nav class="case-jump" aria-label="On this page"><a href="#challenge-title">Challenge</a><a class="is-live" href="#sys-title">Systems viewer <small>interactive</small></a><a href="#views-title">Plans and views <small>5</small></a></nav>
     </div>
-    <dl class="tb-cells"><div><dt>Scope</dt><dd>HVAC model: spaces, zones, loads, ductwork, plant</dd></div><div><dt>Building</dt><dd>Three-storey family house, 1,566 m² in 49 spaces</dd></div><div><dt>Role</dt><dd>HVAC modelling, with Revit's load calculation</dd></div><div><dt>Duct systems</dt><dd>4 supply · 2 return · 5 exhaust</dd></div><div><dt>Software</dt><dd>Revit 2025</dd></div><div><dt>Architecture</dt><dd><a href="family-house-pakistan.html">Case study 12, the same house</a></dd></div></dl>
+    <dl class="tb-cells"><div><dt>Scope</dt><dd>HVAC model: spaces, zones, loads, ductwork, plant</dd></div><div><dt>Building</dt><dd>Three-storey family house, 1,566&nbsp;m² in 49 spaces</dd></div><div><dt>Role</dt><dd>HVAC modelling, with Revit’s load calculation</dd></div><div><dt>Duct systems</dt><dd>4 supply · 2 return · 5 exhaust</dd></div><div><dt>Software</dt><dd>Revit 2025</dd></div><div><dt>Architecture</dt><dd><a href="family-house-pakistan.html">Case study 12, the same house</a></dd></div></dl>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="wrap case-intro">
     <div data-reveal>
-      <p class="lede">This is the three-storey family house of <a href="family-house-pakistan.html">case study 12</a>, with its HVAC modelled on the architecture: 49 spaces with 1,566 m² of floor area, each set up as its own HVAC zone.</p>
-      <p class="lede">I placed the spaces and zones on the linked architectural model, ran Revit's heating and cooling load calculation, set the supply terminals from the calculated airflow (46 of the 49 spaces match it exactly), and routed the supply and return ductwork back to the plant on the roof, with separate exhaust ducts.</p>
+      <p class="lede">This is the three-storey family house of <a href="family-house-pakistan.html">case study 12</a>, with its HVAC modelled on the architecture: 49 spaces with 1,566&nbsp;m² of floor area, each set up as its own HVAC zone.</p>
+      <p class="lede">I placed the spaces and zones on the linked architectural model, ran Revit’s heating and cooling load calculation, set the supply terminals from the calculated airflow (46 of the 49 spaces match it exactly), and routed the supply and return ductwork back to the plant on the roof, with separate exhaust ducts.</p>
     </div>
     <dl class="spec" data-reveal>
-      <div><dt>Building</dt><dd>Floors at 0.00, 4.08 and 8.17 m, roof at 12.25 m</dd></div>
+      <div><dt>Building</dt><dd>Floors at 0.00, 4.08 and 8.17&nbsp;m, roof at 12.25&nbsp;m</dd></div>
       <div><dt>Spaces</dt><dd>49 spaces in 49 zones: 20 on the ground floor, 16 on the first, 13 on the second</dd></div>
-      <div><dt>Loads</dt><dd>Zone loads from Revit's calculation: 153 kW cooling, 15 kW heating</dd></div>
+      <div><dt>Loads</dt><dd>Zone loads from Revit’s calculation: 153&nbsp;kW cooling, 15&nbsp;kW heating</dd></div>
       <div><dt>Air systems</dt><dd>Four supply, two return and five exhaust duct systems</dd></div>
       <div><dt>Plant</dt><dd>Air-cooled chiller, condensing boiler, packaged air handling unit, three fan-powered VAV units</dd></div>
       <div><dt>My role</dt><dd>HVAC model, Revit load calculation, duct routing, plans and 3D views</dd></div>
@@ -68,13 +74,27 @@
   </div>
 </section>
 
+<section class="section-tight case-brief" id="challenge" aria-labelledby="challenge-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="label eyebrow">Challenge and solution</p>
+      <h2 class="h-section" id="challenge-title">49 spaces on three floors, zoned and ducted in a Revit HVAC model</h2>
+    </div>
+    <div class="cb-grid" data-reveal>
+      <div class="cb-cell cb-challenge"><h3 class="label cb-label"><span class="cb-no">01</span> · The challenge</h3><p>A three-storey family house with 49 spaces and 1,566&nbsp;m² of floor area needed every space zoned, and ductwork reaching all three floors from plant on the roof in four supply, two return and five exhaust systems.</p></div>
+      <div class="cb-cell cb-approach"><h3 class="label cb-label"><span class="cb-no">02</span> · What I did</h3><ul class="cb-list"><li>Placed 49 spaces and zones on the linked architectural model and ran Revit’s heating and cooling load calculation.</li><li>Set the supply terminals from the calculated airflow; in 46 of the 49 spaces they match it exactly.</li><li>Routed 755&nbsp;m of supply, return and exhaust ductwork in 3D, with 906 fittings and 141 air terminals.</li></ul></div>
+      <div class="cb-cell cb-why"><h3 class="label cb-label"><span class="cb-no">03</span> · Why it matters to you</h3><p>Ducts drawn only in 2D cannot be checked against the building. Modelled on the linked architecture, the spaces, zones, ducts and plant sit in one Revit model, with zone plans and 3D views taken from it.</p></div>
+    </div>
+  </div>
+</section>
+
 <section aria-label="Key figures">
   <div class="wrap">
     <div class="figures" data-reveal>
       <div><strong>49</strong><span>Spaces on three floors, each with its own HVAC zone</span></div>
-      <div><strong>153<small>kW</small></strong><span>Calculated cooling load, with 15 kW of heating</span></div>
-      <div><strong>7,263<small>L/s</small></strong><span>Calculated supply airflow of the 49 spaces; the terminals deliver it to within 1 L/s</span></div>
-      <div><strong>755<small>m</small></strong><span>Ductwork: 597 m rigid and 158 m flexible, with 906 fittings and 141 air terminals</span></div>
+      <div><strong>153<small>kW</small></strong><span>Calculated cooling load, with 15&nbsp;kW of heating</span></div>
+      <div><strong>7,263<small>L/s</small></strong><span>Calculated supply airflow of the 49 spaces; the terminals deliver it to within 1&nbsp;L/s</span></div>
+      <div><strong>755<small>m</small></strong><span>Ductwork: 597&nbsp;m rigid and 158&nbsp;m flexible, with 906 fittings and 141 air terminals</span></div>
     </div>
   </div>
 </section>
@@ -86,9 +106,9 @@
       <div class="story-body">
         <ul class="ticks">
           <li><b>Spaces and zones.</b> 49 spaces placed on the architectural model, each assigned to its own zone, so every space has its own load and its own airflow.</li>
-          <li><b>Loads calculated in Revit.</b> Heating and cooling loads calculated on the zoned model: 153 kW of cooling and 15 kW of heating across the building.</li>
-          <li><b>Airflow matched space by space.</b> In 46 of the 49 spaces the supply terminals deliver exactly the calculated airflow, and the building total agrees to within 1 L/s.</li>
-          <li><b>Ductwork routed in 3D.</b> 597 m of rigid duct and 158 m of flexible duct with 906 fittings, in four supply, two return and five exhaust systems. Supply air enters through 64 diffusers; return air leaves through 62 diffusers and exhaust through 15 grilles.</li>
+          <li><b>Loads calculated in Revit.</b> Heating and cooling loads calculated on the zoned model: 153&nbsp;kW of cooling and 15&nbsp;kW of heating across the building.</li>
+          <li><b>Airflow matched space by space.</b> In 46 of the 49 spaces the supply terminals deliver exactly the calculated airflow, and the building total agrees to within 1&nbsp;L/s.</li>
+          <li><b>Ductwork routed in 3D.</b> 597&nbsp;m of rigid duct and 158&nbsp;m of flexible duct with 906 fittings, in four supply, two return and five exhaust systems. Supply air enters through 64 diffusers; return air leaves through 62 diffusers and exhaust through 15 grilles.</li>
           <li><b>Plant on the roof.</b> An air-cooled chiller, a condensing boiler and a packaged air handling unit on the roof, with three fan-powered VAV units on the floors below.</li>
           <li><b>Views from the model.</b> Floor plans filled by zone with the ducts coloured by airflow, and 3D views, all taken from the one model.</li>
         </ul>
@@ -102,7 +122,7 @@
     <div class="section-head" data-reveal>
       <p class="label eyebrow">Interactive · the model by system</p>
       <h2 class="h-section" id="sys-title">One system at a time.</h2>
-      <p>The same view of the model, split into its duct systems. Use the keys to switch a system off; with a mouse, point at a key to see that system on its own.</p>
+      <p>The same view of the model, split into its duct systems. <span class="if-hover">Use the keys to switch a system off; point at a key, or move to it with the Tab key, to see that system on its own.</span><span class="if-touch">Tap a key to see that system on its own; tap it again to see them all.</span></p>
     </div>
     <figure class="sysview sys-wide" data-sysview data-reveal>
       <div class="sysview-stage" style="--ar: 1800 / 886">
@@ -133,42 +153,55 @@
       <p>Views as they are set up in the model: zone plans with the ducts coloured by airflow, and two 3D views.</p>
     </div>
     <div class="plates">
-      <figure class="plate is-wide" data-reveal><a class="plate-mat" href="../img/house-hvac/view1.jpg" data-zoom data-group="hv" data-caption="Ductwork in the building: supply in blue, return in magenta, exhaust in green"><img src="../img/house-hvac/view1.jpg" alt="Perspective of the house with its walls shown as outlines and the ductwork inside in colour: blue supply, magenta return and green exhaust ducts on three floors, with the supply and return risers going up to the plant on the roof" loading="lazy" width="2400" height="1157" srcset="../img/house-hvac/view1-800.jpg 800w, ../img/house-hvac/view1-1600.jpg 1600w, ../img/house-hvac/view1.jpg 2400w" sizes="100vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">3D</span><span class="sheet-title">Ductwork in the building</span><span class="sheet-note">Supply in blue, return in magenta and exhaust in green, with the plant on the roof.</span></figcaption></figure>
-      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/plan-ground.jpg" data-zoom data-group="hv" data-caption="Ground floor: HVAC zones and duct airflow"><img src="../img/house-hvac/plan-ground.jpg" alt="Ground-floor mechanical plan: rooms filled by HVAC zone, ducts coloured by airflow, and legends listing the zones and the duct flows" loading="lazy" width="2600" height="2013" srcset="../img/house-hvac/plan-ground-800.jpg 800w, ../img/house-hvac/plan-ground-1600.jpg 1600w, ../img/house-hvac/plan-ground.jpg 2600w" sizes="(max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">Ground floor: zones and duct airflow</span><span class="sheet-note">Spaces filled by HVAC zone and ducts coloured by the airflow they carry, with both legends. Twenty spaces on this floor.</span></figcaption></figure>
-      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/plan-first.jpg" data-zoom data-group="hv" data-caption="First floor: HVAC zones and duct airflow"><img src="../img/house-hvac/plan-first.jpg" alt="First-floor mechanical plan: rooms filled in pale colours by HVAC zone, ducts coloured by airflow, and legends listing the zones and the duct flows in litres per second" loading="lazy" width="2600" height="1937" srcset="../img/house-hvac/plan-first-800.jpg 800w, ../img/house-hvac/plan-first-1600.jpg 1600w, ../img/house-hvac/plan-first.jpg 2600w" sizes="(max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">First floor: zones and duct airflow</span><span class="sheet-note">Sixteen spaces, each its own zone.</span></figcaption></figure>
-      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/plan-second.jpg" data-zoom data-group="hv" data-caption="Second floor: HVAC zones and duct airflow"><img src="../img/house-hvac/plan-second.jpg" alt="Second-floor mechanical plan: rooms filled by HVAC zone, ducts coloured by airflow, and legends listing the zones and the duct flows" loading="lazy" width="2600" height="2247" srcset="../img/house-hvac/plan-second-800.jpg 800w, ../img/house-hvac/plan-second-1600.jpg 1600w, ../img/house-hvac/plan-second.jpg 2600w" sizes="(max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">Second floor: zones and duct airflow</span><span class="sheet-note">Thirteen spaces under the roof plant.</span></figcaption></figure>
-      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/view2.jpg" data-zoom data-group="hv" data-caption="Risers and roof plant"><img src="../img/house-hvac/view2.jpg" alt="Perspective from the end of the house: large return and supply risers climbing the outside wall to a chiller and an air handling unit on the roof, with duct runs on each floor" loading="lazy" width="2400" height="1526" srcset="../img/house-hvac/view2-800.jpg 800w, ../img/house-hvac/view2-1600.jpg 1600w, ../img/house-hvac/view2.jpg 2400w" sizes="(max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">3D</span><span class="sheet-title">Risers and roof plant</span><span class="sheet-note">The main risers climbing the end of the building to the plant on the roof.</span></figcaption></figure>
+      <figure class="plate is-wide" data-reveal><a class="plate-mat" href="../img/house-hvac/view1.jpg" data-zoom data-group="hv" data-caption="Ductwork in the building: supply in blue, return in magenta, exhaust in green"><img src="../img/house-hvac/view1.jpg" alt="Perspective of the house with its walls shown as outlines and the ductwork inside in colour: blue supply, magenta return and green exhaust ducts on three floors, with the supply and return risers going up to the plant on the roof" loading="lazy" width="2400" height="1157" srcset="../img/house-hvac/view1-800.jpg 800w, ../img/house-hvac/view1-1600.jpg 1600w, ../img/house-hvac/view1.jpg 2400w" sizes="(max-width: 640px) 80vw, 100vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">3D</span><span class="sheet-title">Ductwork in the building</span><span class="sheet-note">Supply in blue, return in magenta and exhaust in green, with the plant on the roof.</span></figcaption></figure>
+      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/plan-ground.jpg" data-zoom data-group="hv" data-caption="Ground floor: HVAC zones and duct airflow"><img src="../img/house-hvac/plan-ground.jpg" alt="Ground-floor mechanical plan: rooms filled by HVAC zone, ducts coloured by airflow, and legends listing the zones and the duct flows" loading="lazy" width="2600" height="2013" srcset="../img/house-hvac/plan-ground-800.jpg 800w, ../img/house-hvac/plan-ground-1600.jpg 1600w, ../img/house-hvac/plan-ground.jpg 2600w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">Ground floor: zones and duct airflow</span><span class="sheet-note">Spaces filled by HVAC zone and ducts coloured by the airflow they carry, with both legends. Twenty spaces on this floor.</span></figcaption></figure>
+      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/plan-first.jpg" data-zoom data-group="hv" data-caption="First floor: HVAC zones and duct airflow"><img src="../img/house-hvac/plan-first.jpg" alt="First-floor mechanical plan: rooms filled in pale colours by HVAC zone, ducts coloured by airflow, and legends listing the zones and the duct flows in litres per second" loading="lazy" width="2600" height="1937" srcset="../img/house-hvac/plan-first-800.jpg 800w, ../img/house-hvac/plan-first-1600.jpg 1600w, ../img/house-hvac/plan-first.jpg 2600w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">First floor: zones and duct airflow</span><span class="sheet-note">Sixteen spaces, each its own zone.</span></figcaption></figure>
+      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/plan-second.jpg" data-zoom data-group="hv" data-caption="Second floor: HVAC zones and duct airflow"><img src="../img/house-hvac/plan-second.jpg" alt="Second-floor mechanical plan: rooms filled by HVAC zone, ducts coloured by airflow, and legends listing the zones and the duct flows" loading="lazy" width="2600" height="2247" srcset="../img/house-hvac/plan-second-800.jpg 800w, ../img/house-hvac/plan-second-1600.jpg 1600w, ../img/house-hvac/plan-second.jpg 2600w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">Plan</span><span class="sheet-title">Second floor: zones and duct airflow</span><span class="sheet-note">Thirteen spaces under the roof plant.</span></figcaption></figure>
+      <figure class="plate" data-reveal><a class="plate-mat" href="../img/house-hvac/view2.jpg" data-zoom data-group="hv" data-caption="Risers and roof plant"><img src="../img/house-hvac/view2.jpg" alt="Perspective from the end of the house: large return and supply risers climbing the outside wall to a chiller and an air handling unit on the roof, with duct runs on each floor" loading="lazy" width="2400" height="1526" srcset="../img/house-hvac/view2-800.jpg 800w, ../img/house-hvac/view2-1600.jpg 1600w, ../img/house-hvac/view2.jpg 2400w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 100vw, 50vw"><span class="plate-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a><figcaption><span class="sheet-no">3D</span><span class="sheet-title">Risers and roof plant</span><span class="sheet-note">The main risers climbing the end of the building to the plant on the roof.</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section aria-label="Next project">
+<nav class="case-nav" aria-label="More case studies">
   <div class="wrap">
     <a class="next" href="rural-hotel-electrical.html" data-reveal>
-      <div><p class="label eyebrow">Next · 14</p><p class="h-section">Rural hotel, electrical models</p><p class="muted" style="margin:14px 0 0">Lighting, sockets, conduit and wiring for twelve buildings, with schedules.</p><span class="btn btn-ink">Open case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div><p class="label eyebrow">Next <span class="card-num">14</span></p><p class="h-section">Rural hotel, electrical models</p><p class="muted" style="margin:14px 0 0">Lighting, sockets, conduit and wiring for twelve buildings, with schedules.</p><span class="btn btn-ink">Open case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       <div class="next-media"><img src="../img/hotel-electrical/xray-1600.jpg" alt="House 01 drawn as faint outlines on black with its conduit in orange and light fittings in yellow" loading="lazy" width="1600" height="1082" srcset="../img/hotel-electrical/xray-800.jpg 800w, ../img/hotel-electrical/xray-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw"></div>
     </a>
+    <div class="case-nav-row">
+      <a class="case-prev" href="family-house-pakistan.html"><span class="label">Previous <span class="card-num">12</span></span><span class="case-nav-t">Three-storey family house, Pakistan</span></a>
+      <a class="case-all" href="../index.html#work"><span class="label">All case studies</span><span class="case-nav-t">Back to the work list</span></a>
+    </div>
   </div>
-</section>
+</nav>
 </main>
 
-<footer class="dark contact" id="contact">
+<footer class="dark contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="label eyebrow">Start a project</p>
-    <h2 class="h-section">Need MEP modelled and coordinated?</h2>
-    <div class="contact-actions">
-      <a class="btn btn-accent" href="mailto:junaidj.associates@gmail.com?subject=Project%20enquiry&amp;body=Project%20and%20location%3A%20%0D%0AWhat%20you%20need%20(model%2C%20rebar%20detailing%2C%20BBS%2C%20drawings%2C%20quantities)%3A%20%0D%0AUnits%20and%20code%3A%20%0D%0ATemplate%2C%20title%20block%2C%20Revit%20version%3A%20%0D%0ADeadline%3A%20%0D%0ALink%20to%20drawings%2C%20model%20or%20redlines%3A%20">Email drawings for a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Hire on Upwork</a>
+    <div class="contact-sheet">
+      <div class="contact-lead">
+        <p class="label eyebrow">Start a project</p>
+        <h2 class="h-section" id="contact-title">Need MEP modelled and coordinated?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-accent" href="mailto:junaidj.associates@gmail.com?subject=Project%20enquiry&amp;body=Project%20and%20location%3A%20%0D%0AWhat%20you%20need%20(HVAC%2C%20electrical%20or%20plumbing%20model%2C%20clash%20tests%2C%20schedules)%3A%20%0D%0AUnits%20and%20code%3A%20%0D%0ATemplate%2C%20title%20block%2C%20Revit%20version%3A%20%0D%0ADeadline%3A%20%0D%0ALink%20to%20drawings%2C%20model%20or%20redlines%3A%20">Email drawings for a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Hire on Upwork</a>
+        </div>
+      </div>
+      <dl class="tb-cells contact-tb">
+        <div class="tb-wide"><dt>Engineer</dt><dd>Junaid Javed · JJ Associates, Design &amp; Engineering</dd></div>
+        <div class="tb-wide tb-email"><dt>Email</dt><dd><a href="mailto:junaidj.associates@gmail.com">junaidj.associates@gmail.com</a> <button class="copy-btn" type="button" data-copy="junaidj.associates@gmail.com">Copy</button><span class="sr-only" aria-live="polite" data-copy-status></span></dd></div>
+        <div><dt>Licence</dt><dd>Civil Engineer, Pakistan Engineering Council</dd></div>
+        <div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Top Rated Plus profile</a></dd></div>
+        <div class="tb-wide"><dt>Time zone</dt><dd>Bahawalpur, Pakistan (UTC+5). Calls arranged around your working day.</dd></div>
+      </dl>
+      <div class="footer">
+        <span>© 2026 Junaid Javed · JJ Associates, Design &amp; Engineering</span>
+        <span>Client names and addresses are withheld.</span>
+      </div>
     </div>
-    <div class="contact-grid">
-      <div><p class="label">Email</p><p><a href="mailto:junaidj.associates@gmail.com">junaidj.associates@gmail.com</a> <button class="copy-btn" type="button" data-copy="junaidj.associates@gmail.com">Copy</button><span class="sr-only" aria-live="polite" data-copy-status></span></p></div>
-      <div><p class="label">Upwork</p><p><a href="https://www.upwork.com/freelancers/jjassociates" rel="noopener">Top Rated Plus profile</a></p></div>
-      <div><p class="label">Time zone</p><p>Bahawalpur, Pakistan (UTC+5). Calls arranged around your working day.</p></div>
-    </div>
-    <div class="footer"><span>© 2026 Junaid Javed · JJ Associates, Design &amp; Engineering</span><span>Client names and addresses are withheld.</span></div>
   </div>
 </footer>
 
-<script src="../assets/site.js?v=20261213"></script>
+<script src="../assets/site.js?v=20261214"></script>
 </body>
 </html>
