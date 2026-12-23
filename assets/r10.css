@@ -893,6 +893,7 @@ html.r10 main:has(.tb-media.lq-shin) .lead-sheet #plate-S-01 > .plate-mat img[sr
 }
 @media screen {
 html.r10 .case-hero ~ section #plate-clash-deck > .plate-mat img[src] { filter: brightness(.86) saturate(.7); }
+@media (max-width: 640px) { html.r10 .case-hero.tb .tb-band > .tb-media.is-xray > img:is([src$="/hotel-electrical/xray.jpg"], [src$="/warehouse-mep/xray.jpg"]) { object-position: 50% 100%; } }
 }
 @media screen {
 html.r10 .cover { position: relative; isolation: isolate; display: grid; min-height: max(calc(100svh - var(--strip)), 620px); padding-top: var(--hdr);
