@@ -89,61 +89,71 @@
   try { (function () {
     /* The still is the picture of the cover. A desktop with a mouse and a graphics card gets the live model over it, in the
        same pose: tested in this order, before anything is fetched. No scroll listener; nothing can be pinned. */
-    var host = $('#hero-model'), net = navigator.connection || {}, api;
-    if (!host || !mq('(min-width: 901px) and (hover: hover) and (pointer: fine)') || mq('(prefers-reduced-motion: reduce)')) return;
-    if (net.saveData || /2g|3g/.test(net.effectiveType)) return;
+    var host = $('#hero-model'), cover = $('.cover'), fields = $$('.ck-fields a'), net = navigator.connection || {}, api;
+    var wide = window.matchMedia && window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+    if (!host || !wide || mq('(prefers-reduced-motion: reduce)')) return;
+    if (net.saveData || /2g/.test(net.effectiveType)) return;
     function card() {
       var g = d.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true }), x;
-      if (!g || !g.getExtension('ANGLE_instanced_arrays')) return false;
+      if (!g || !g.getExtension('ANGLE_instanced_arrays') || !g.getExtension('OES_standard_derivatives')) return false;
       x = g.getExtension('WEBGL_lose_context');
       if (x) x.loseContext();
       return true;
     }
-    /* the sizes of the key become buttons: pointer or focus lights a size, leaving clears it */
-    function keys() {
-      $$('.ck-sizes i').forEach(function (i) {
-        var b = d.createElement('button'), n = i.textContent;
-        b.type = 'button';
-        b.textContent = n;
-        b.setAttribute('data-size', n);
-        b.setAttribute('aria-label', 'Light the ' + n + ' bars');
+    function light(a) {
+      fields.forEach(function (x) { x.classList.toggle('is-on', x === a); });
+      api.look(Facility.cover.look[a.getAttribute('data-field')]);
+    }
+    /* The model lights one field after another. The line under the name is the clock (styles of the cover): when it is full, the
+       next one comes. A pointer or the focus on a name holds that field; leaving lets the round go on from there. */
+    function round() {
+      var key = $('.ck-fields');
+      function next() {
+        var i = fields.length;
+        while (i-- && !fields[i].classList.contains('is-on'));
+        light(fields[(i + 1) % fields.length]);
+      }
+      fields.forEach(function (a) {
         ['pointerenter', 'focus', 'pointerleave', 'blur'].forEach(function (e, k) {
-          b.addEventListener(e, function () { api.setLayer(k < 2 ? n : null); });
+          a.addEventListener(e, function () { cover.classList.toggle('is-held', k < 2); if (k < 2) light(a); });
         });
-        i.parentNode.replaceChild(b, i);
       });
+      key.addEventListener('animationend', function (e) { if (e.animationName === 'r10-field') next(); });
+      setTimeout(function () { if (!$('.is-on', key)) next(); }, 2600);
     }
     /* the model never stops by itself, so it gets a pause button, on the line of its name */
     function pause() {
       var key = $('.cover-key'), b = d.createElement('button'), off = false;
-      if (!key) return;
       function show() {
         b.setAttribute('aria-label', off ? 'Play the model' : 'Pause the model');
         b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="' + (off ? 'M7 4.5v15l12-7.5z' : 'M8 5v14M16 5v14') + '"/></svg>';
       }
       b.type = 'button';
       b.className = 'ck-pause';
-      b.addEventListener('click', function () { off = !off; api.pause(off); show(); });
+      b.addEventListener('click', function () { off = !off; api.pause(off); cover.classList.toggle('is-paused', off); show(); });
       show();
       key.insertBefore(b, $('.ck-credit', key));
     }
     function start() {
       if (!card()) return;
+      /* the state of the model as classes of the cover: is-lit while it is live, is-calm while it stands still */
+      new MutationObserver(function () { cover.classList.toggle('is-lit', host.classList.contains('is-live')); cover.classList.toggle('is-calm', host.classList.contains('is-still')); }).observe(host, { attributes: true, attributeFilter: ['class'] });
       var s = d.createElement('script');
-      s.src = 'assets/hero-model.js?v=20261222a';
+      s.src = 'assets/facility.js?v=20261223a';
       s.async = true;
       s.onload = function () {
-        host.addEventListener('ready', function () { keys(); pause(); }, { once: true });
-        api = HeroModel.mount(host, { look: 'mono', intro: false, parallax: 0, motion: 'swing', swing: 14, period: 28, fit: .88, fade: 450 });
+        host.addEventListener('ready', function () { round(); pause(); }, { once: true });
+        api = Facility.mount(host, { views: { cover: Facility.cover.view }, view: 'cover', motion: 'swing', swing: 8, period: 44, fade: 450 });
       };
       d.head.appendChild(s);
     }
     /* the words first: the page is on the screen and its text has come in (about a second), then the model */
     function idle() { window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200); }
     function later() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(idle, 900); }); }); }
-    if (d.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+    function go() { if (d.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true }); }
+    /* a window that is small at first gets the model as soon as it is wide enough */
+    if (wide.matches) go(); else if (wide.addEventListener) wide.addEventListener('change', go, { once: true });
   })(); } catch (e) {}
-
   /* 6 sheet viewer: the way in and the way back */
   try { (function () {
     /* A second click of an impatient hand must not zoom or close what the first one opened. A sheet opened from its number in
