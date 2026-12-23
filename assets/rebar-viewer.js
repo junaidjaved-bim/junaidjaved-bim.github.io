@@ -132,6 +132,7 @@
     var slider = host.querySelector('[data-rm-cut]');
     var uiBar = host.querySelector('.model3d-ui');
     function uiFrac() { return uiBar && canvas.clientHeight ? Math.min(0.6, uiBar.offsetHeight / canvas.clientHeight) : 0; }   // share of the stage under the controls
+    function fit() { return radius * 2.85 * Math.max(1, 0.77 / (1 - uiFrac()), 1.05 * canvas.clientHeight / Math.max(1, canvas.clientWidth)); }   // the distance that shows the whole model; portrait stages need more
     function request() { if (!raf) raf = requestAnimationFrame(frame); }
     function stopIntro() { introOn = false; }
     function cutValue() {
@@ -142,7 +143,10 @@
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
       var w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w; canvas.height = h;
+      var was = home.dist;   // a turned phone, a narrower window: fit again and keep the zoom
+      home.dist = fit(); dist = clamp(dist * (home.dist / was), radius * 0.6, Math.max(radius * 5, home.dist));
     }
     function frame(now) {
       raf = 0;
@@ -258,7 +262,7 @@
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('is-live'); host.classList.add('is-fallback'); canvas.removeAttribute('tabindex'); var n = host.querySelector('.model3d-note'); if (n) n.hidden = false; });
     host.classList.add('is-live');
     canvas.tabIndex = 0;   // a focus stop only once the model is live (the markup has none, so there is none without JS)
-    home.dist = dist = radius * 2.85 * Math.max(1, 0.68 / (1 - uiFrac()), 1.05 * canvas.clientHeight / Math.max(1, canvas.clientWidth));   // fit portrait stages too
+    home.dist = dist = fit();
     request();
   }
 
