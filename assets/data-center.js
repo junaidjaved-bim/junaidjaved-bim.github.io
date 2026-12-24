@@ -14,7 +14,7 @@
   var VIEWS = {
     all: { yaw: 52, pitch: 30, box: [-24, -24, 0, 192, 78, 8], cut: 2.6, look: SHELL + 'rack rackl crah chiller:bright pump cdu busa busb pwra pwrb gena:bright genb:bright chws chwr fpump traya:ghost trayb:ghost tel fw:ghost water:ghost road:faint fence:faint yard:faint',
     tags: [[64, -17.5, 3.8, 'Generators A'], [64, 71.5, 3.8, 'Generators B'], [174, 27, 0, 'Chiller yard'], [48, 27, 2.6, 'Four data halls']] },
-    stack: { tight: true, yaw: -40, pitch: 20, box: [-30, 0, 0, 160, 54, 142], cut: 2.4, look: 'slab:line ext:line w120:ghost w60:ghost rack:line rackl:line col:lit raft:lit sec:line crah:lit pump:lit cdu:lit chws:lit chwr:lit lcs:lit lcr:lit busa:lit busb:lit pwra:lit pwrb:lit traya:lit trayb:lit fw:lit pa:lit head:lit tel:lit light:lit', lift: 'crah:26 pump:26 cdu:26 chws:26 chwr:26 lcs:26 lcr:26 busa:52 busb:52 pwra:52 pwrb:52 traya:52 trayb:52 fw:76 pa:76 head:76 tel:98 light:116 col:134 raft:134 sec:134',
+    stack: { tight: true, stem: -11, yaw: -40, pitch: 20, box: [-30, 0, 0, 160, 54, 142], cut: 2.4, look: 'slab:line ext:line w120:ghost w60:ghost rack:line rackl:line col:lit raft:lit sec:line crah:lit pump:lit cdu:lit chws:lit chwr:lit lcs:lit lcr:lit busa:lit busb:lit pwra:lit pwrb:lit traya:lit trayb:lit fw:lit pa:lit head:lit tel:lit light:lit', lift: 'crah:26 pump:26 cdu:26 chws:26 chwr:26 lcs:26 lcr:26 busa:52 busb:52 pwra:52 pwrb:52 traya:52 trayb:52 fw:76 pa:76 head:76 tel:98 light:116 col:134 raft:134 sec:134',
     tags: [[-24, 54, 141.8, 'Structure'], [-24, 54, 119, 'Lighting'], [-24, 54, 102, 'Telecom'], [-24, 54, 80, 'Fire'], [-24, 54, 55, 'Power'], [-24, 54, 29, 'Cooling'], [-24, 54, 2.4, 'Building']] },
     // C
     site: { yaw: 58, pitch: 44, box: SITE, cut: 3, fit: .96, look: 'fence:bright road:line yard:line slab:line ext:bright w120:ghost w60:ghost chiller:lit gena:lit genb:lit fpump:lit pwra:ghost pwrb:ghost',
@@ -75,7 +75,7 @@
     crah: { yaw: 34, pitch: 26, box: [0, 15, 0, 9, 39, 4.6], cut: 2.4, look: 'slab:line ext:line w120:ghost w60:ghost rack:faint crah:lit chws:lit chwr:lit valve:lit traya:ghost trayb:ghost',
     tags: [[3.2, 22.4, 3.2, 'Air unit 350 kW'], [2.3, 24.7, 4.8, 'Valve'], [2.3, 29.3, 4.8, 'Valve'], [2.3, 36, 4.4, 'Supply 18 °C'], [1.6, 20, 5, 'Return 28 °C', 'l']] },
     batt: { yaw: 30, pitch: 34, box: [18.6, 0, 0, 32, 12, 4.4], cut: .6, look: 'slab:ghost w120:ghost w60:ghost ext:ghost pwra:lit pa:lit head:lit smoke:lit detect:lit room:lit',
-    tags: [[27.65, 6.5, 2.2, 'Seven battery groups'], [25.6, 4.84, 3.9, 'Water sprinklers', 'l'], [25.6, .45, 3.8, 'Exhaust fan'], [23.4, 11.75, 1.8, 'Battery gas panel', 'l']] },
+    tags: [[27.65, 6.5, 2.2, 'Seven battery groups'], [25.6, 4.84, 3.9, 'Water sprinklers', 'l'], [25.6, .45, 3.8, 'Exhaust fan'], [23.4, 11.75, 1.8, 'Battery gas panel']] },
     unit: { yaw: -40, pitch: 44, box: [0, 15, 0, 7, 27, 4], cut: 2.4, look: 'slab:line ext:line w120:ghost w60:ghost rack:faint crah:line chws:ghost chwr:ghost valve:ghost', tags: [[3.2, 17.8, 3.2, 'CRAH-H1-W-01']] },
     // the title picture and the cards
     hero: { yaw: 50, pitch: 33, box: [-24, -20, 0, 192, 74, 5], cut: 2.4, fov: 30, fit: .95, look: HERO + ' fence:off road:ghost' } };
@@ -115,7 +115,7 @@
   /* ---------- the page ---------- */
   var walk = doc.getElementById('walk'); if (!walk) return;
   var $ = function (q, r) { return (r || walk).querySelector(q); }, $$ = function (q, r) { return [].slice.call((r || walk).querySelectorAll(q)); };
-  var stage = $('.dc-stage'), host = $('.dc-view', stage), poster = $('.dc-poster', stage), now = $('.dc-now', stage), hint = $('.dc-hint', stage), load = $('.dc-load', stage), note = $('.dc-note', stage), card = $('.dc-card', stage), hold = $('[data-dc="pause"]', stage);
+  var stage = $('.dc-stage'), host = $('.dc-view', stage), poster = $('.dc-poster', stage), now = $('.dc-now', stage), hint = $('.dc-hint', stage), load = $('.dc-load', stage), note = $('.dc-note', stage), card = $('.dc-card', stage), hold = $('[data-dc="pause"]', stage), lost = $('.dc-lost', stage), help = $('.dc-khint', stage);
   var blocks = $$('.dc-text [data-view]'), keys = $$('.dc-keys a'), wide = root.matchMedia('(min-width: 1099.02px)'), calm = root.matchMedia('(prefers-reduced-motion: reduce)');
   var F = null, live = false, begun = false, cur = blocks[0], shown = { view: '', key: '' }, chosen = null, timer = 0, first = { src: poster.getAttribute('src'), srcset: poster.getAttribute('srcset'), alt: poster.alt };
 
@@ -157,7 +157,7 @@
     var marks = $$('.dc-text [data-view], .dc-h, .dc-ph, .dc-ifs, .dc-b.is-text'), find = function (en) {
       var r = en && en.length && en[0].rootBounds, y = (r ? r.bottom : root.innerHeight * .501) + .1, b = null;
       marks.forEach(function (m) { var q = m.getBoundingClientRect(); if (q.height && q.top <= y) b = m; });
-      if (b) take(b.hasAttribute('data-view') ? b : before(b));
+      take(!b ? blocks[0] : b.hasAttribute('data-view') ? b : before(b));   // above the first mark: the whole building, no letter
     }, line = new IntersectionObserver(find, { rootMargin: '-50% 0px -49.9% 0px' });
     marks.concat($('.dc-text')).forEach(function (m) { line.observe(m); }); root.addEventListener('hashchange', function () { find(); });
   }
@@ -168,7 +168,7 @@
     var s = doc.createElement('script'); s.src = '../assets/facility.js?v=20261223a'; s.onerror = function () { failed(new Error('script')); };
     s.onload = function () {
       if (!wide.matches && host.clientWidth < 1.1 * host.clientHeight) { VIEWS.stack.fit = .76; VIEWS.rooms.fit = .82; }   // a square stage on a phone: the cables at both ends stay in the picture, and the plan stands free of the words
-      F = root.Facility.mount(host, { src: host.getAttribute('data-facility'), views: VIEWS, view: wide.matches ? cur.getAttribute('data-view') : 'stack', ways: WAYS, labels: $('.dc-tags', host), avoid: [now, hint], drag: true, force: true, now: true, fade: calm.matches ? 0 : 450, onError: failed });
+      F = root.Facility.mount(host, { src: host.getAttribute('data-facility'), views: VIEWS, view: wide.matches ? cur.getAttribute('data-view') : 'stack', ways: WAYS, labels: $('.dc-tags', host), avoid: [now, hint, lost, help], over: [card], drag: true, force: true, now: true, fade: calm.matches ? 0 : 450, onError: failed });
     };
     doc.head.appendChild(s);
   }
@@ -248,7 +248,7 @@
   function upper(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   // the routes are named as in the model; here they get the words of the page
   function route(s) {
-    return upper(s.replace(/\s*\([^)]*\)/g, '').replace(/, manhole at.*$/, '').replace(/^(Connection|Sprinkler pipe|Duct), /, '').replace(/^CHW[SR] /, '').replace('loop pod', 'pod').replace('attenuation tank', 'storm water tank')
+    return upper(s.replace(/\s*\([^)]*\)/g, '').replace(/, manhole at.*$/, '').replace(/^(Connection|Sprinkler pipe|Duct), /, '').replace(/^CHW[SR] /, '').replace('loop pod 2', 'south loop').replace('loop pod 3', 'north loop').replace('attenuation tank', 'storm water tank')
       .replace('Carrier duct', 'Fibre duct').replace('CRAHs, CDUs', 'air units, coolant units').replace(/make-up air/i, 'fresh air').replace(/make-up/gi, 'refill').replace('Pre-action main', 'Sprinkler main,'));
   }
   function describe(h) {
